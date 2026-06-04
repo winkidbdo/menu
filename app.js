@@ -1,6 +1,8 @@
 (function () {
   var activeCategory = 0;
   var categories = MENU_DATA.categories;
+  var selectedItems = [];
+  var SENDKEY = "SCT359663Twtm9wkUAUVEJvEk148zxHOfu";
 
   function init() {
     renderCategories();
@@ -32,7 +34,9 @@
       html += '<h2 class="category-title">' + cat.name + "</h2>";
       html += '<div class="menu-grid">';
       cat.items.forEach(function (item, ii) {
-        html += '<div class="menu-card" data-cat="' + ci + '" data-item="' + ii + '">';
+        var key = ci + "-" + ii;
+        var isSelected = selectedItems.indexOf(key) !== -1;
+        html += '<div class="menu-card' + (isSelected ? " selected" : "") + '" data-cat="' + ci + '" data-item="' + ii + '">';
         html += '<div class="menu-card-img-wrap">';
         html += '<img class="menu-card-img" src="' + item.image + '" alt="' + item.name + '" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add(\'img-loaded\')" onerror="this.style.opacity=0">';
         html += '<div class="img-fallback">♪</div>';
@@ -54,6 +58,108 @@
       html += "</div></div>";
     });
     list.innerHTML = html;
+  }
+
+  function toggleSelect(ci, ii) {
+    var key = ci + "-" + ii;
+    var idx = selectedItems.indexOf(key);
+    if (idx === -1) {
+      selectedItems.push(key);
+    } else {
+      selectedItems.splice(idx, 1);
+    }
+    var card = document.querySelector('.menu-card[data-cat="' + ci + '"][data-item="' + ii + '"]');
+    if (card) {
+      card.classList.toggle("selected", selectedItems.indexOf(key) !== -1);
+    }
+    updateFooter();
+  }
+
+  function updateFooter() {
+    var count = selectedItems.length;
+    var countEl = document.getElementById("footerCount");
+    var submitBtn = document.getElementById("submitBtn");
+    if (count === 0) {
+      countEl.textContent = "未选择";
+      countEl.classList.remove("has-items");
+      submitBtn.disabled = true;
+    } else {
+      countEl.textContent = "已选 " + count + " 首";
+      countEl.classList.add("has-items");
+      submitBtn.disabled = false;
+    }
+  }
+
+  function getSelectedNames() {
+    var names = [];
+    selectedItems.forEach(function (key) {
+      var parts = key.split("-");
+      var ci = parseInt(parts[0], 10);
+      var ii = parseInt(parts[1], 10);
+      var item = categories[ci].items[ii];
+      if (item) names.push(item.name);
+    });
+    return names;
+  }
+
+  function showToast(msg, duration) {
+    var existing = document.querySelector(".toast");
+    if (existing) existing.remove();
+    var toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.classList.add("show"); }, 10);
+    setTimeout(function () {
+      toast.classList.remove("show");
+      setTimeout(function () { toast.remove(); }, 300);
+    }, duration || 2000);
+  }
+
+  function submitSelection() {
+    if (selectedItems.length === 0) return;
+
+    var names = getSelectedNames();
+    var title = "🎵 有人选了 " + names.length + " 首歌";
+    var desp = "### 选择的歌曲\n\n";
+    names.forEach(function (name, i) {
+      desp += (i + 1) + ". " + name + "\n";
+    });
+    desp += "\n---\n提交时间：" + new Date().toLocaleString("zh-CN");
+
+    var submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "提交中...";
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "https://sctapi.ftqq.com/" + SENDKEY + ".send", true);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          try {
+            var res = JSON.parse(xhr.responseText);
+            if (res.code === 0) {
+              showToast("✓ 提交成功！");
+              selectedItems = [];
+              document.querySelectorAll(".menu-card.selected").forEach(function (el) {
+                el.classList.remove("selected");
+              });
+              updateFooter();
+            } else {
+              showToast("提交失败，请重试");
+            }
+          } catch (e) {
+            showToast("提交失败，请重试");
+          }
+        } else {
+          showToast("网络错误，请重试");
+        }
+        submitBtn.disabled = selectedItems.length === 0;
+        submitBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg> 提交选择';
+      }
+    };
+    xhr.send("title=" + encodeURIComponent(title) + "&desp=" + encodeURIComponent(desp));
   }
 
   function scrollToCategory(index) {
@@ -92,7 +198,7 @@
 
     document.getElementById("modalImg").src = item.image;
     document.getElementById("modalImg").alt = item.name;
-    document.getElementById("modalImg").onerror = function() { this.style.opacity = 0; };
+    document.getElementById("modalImg").onerror = function () { this.style.opacity = 0; };
     document.getElementById("modalImg").referrerPolicy = "no-referrer";
     document.getElementById("modalName").textContent = item.name;
     document.getElementById("modalPrice").textContent = item.price;
@@ -125,12 +231,14 @@
     document.getElementById("menuList").addEventListener("click", function (e) {
       var card = e.target.closest(".menu-card");
       if (card) {
-        showModal(
+        toggleSelect(
           parseInt(card.dataset.cat, 10),
           parseInt(card.dataset.item, 10)
         );
       }
     });
+
+    document.getElementById("submitBtn").addEventListener("click", submitSelection);
 
     document.getElementById("modalClose").addEventListener("click", hideModal);
     document.getElementById("modalOverlay").addEventListener("click", function (e) {

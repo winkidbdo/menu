@@ -161,10 +161,33 @@ body {
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
 }
 
 .menu-card:active {
   transform: scale(0.97);
+}
+
+.menu-card.selected {
+  box-shadow: 0 0 0 2px var(--primary), var(--shadow);
+}
+
+.menu-card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 10;
 }
 
 .menu-card-img-wrap {
@@ -260,37 +283,105 @@ body {
   left: 0;
   right: 0;
   background: #fff;
-  padding: 12px 20px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
   z-index: 100;
+  gap: 12px;
 }
 
-.footer p {
-  font-size: 12px;
+.footer-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.footer-count {
+  font-size: 13px;
   color: var(--text-light);
 }
 
-.contact-btn {
+.footer-count.has-items {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.submit-btn {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 20px;
+  padding: 10px 22px;
   background: var(--primary);
   color: #fff;
   border: none;
-  border-radius: 20px;
-  font-size: 14px;
+  border-radius: 22px;
+  font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background 0.3s, opacity 0.3s;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.contact-btn:active {
+.submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.submit-btn:active:not(:disabled) {
   background: #c0392b;
+}
+
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  z-index: 999;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.submit-form {
+  margin-top: 12px;
+}
+
+.submit-form label {
+  font-size: 13px;
+  color: var(--text-light);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.submit-form input,
+.submit-form textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  outline: none;
+  font-family: inherit;
+  resize: none;
+}
+
+.submit-form input:focus,
+.submit-form textarea:focus {
+  border-color: var(--primary);
 }
 
 .modal-overlay {

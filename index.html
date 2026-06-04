@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=yes">
+  <meta property="og:title" content="林宥嘉音乐小馆">
+  <meta property="og:description" content="Yoga Lin · 用音乐温暖你的心">
+  <title>林宥嘉音乐小馆</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+      <h1 class="shop-name">林宥嘉音乐小馆</h1>
+      <p class="shop-desc">Yoga Lin · 用音乐温暖你的心</p>
+    </div>
+  </header>
+
+  <nav class="category-nav" id="categoryNav">
+    <div class="category-scroll" id="categoryScroll"></div>
+  </nav>
+
+  <main class="menu-list" id="menuList"></main>
+
+  <footer class="footer">
+    <p>营业时间：10:00 - 22:00</p>
+    <a href="tel:13800138000" class="contact-btn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.24 1.01l-2.2 2.2z"/></svg>
+      一键拨号
+    </a>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-img-wrap">
+        <img class="modal-img" id="modalImg" src="" alt="" referrerpolicy="no-referrer">
+        <div class="img-fallback">♪</div>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

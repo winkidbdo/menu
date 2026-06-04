@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=yes">
+  <title>独家御膳房</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+      <h1 class="shop-name">独家御膳房</h1>
+      <p class="shop-desc">御品佳肴 · 匠心独运</p>
+    </div>
+  </header>
+
+  <nav class="category-nav" id="categoryNav">
+    <div class="category-scroll" id="categoryScroll"></div>
+  </nav>
+
+  <main class="menu-list" id="menuList"></main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-left">
+      <span class="footer-count" id="footerCount">未选择</span>
+    </div>
+    <button class="submit-btn" id="submitBtn" disabled>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      提交订单
+    </button>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-img-wrap">
+        <img class="modal-img" id="modalImg" src="" alt="" referrerpolicy="no-referrer">
+        <div class="img-fallback">🍽</div>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
